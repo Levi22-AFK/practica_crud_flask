@@ -1,9 +1,9 @@
 PRACTICA 2 - CRUD CON FLASK Y DOS TABLAS RELACIONADAS
 
-Materia: INF-133 Programación Web III - Paralelo B
-Docente: Lic. Marcelo Aruquipa Chambi
-Auxiliar: Enrique Rafael Fernandez Chiri
 Estudiante: Chima Quispe Jehu Levi
+Paralelo: B
+CI: 9884282
+Fecha: 30/11/2026
 
 
 DESCRIPCION
