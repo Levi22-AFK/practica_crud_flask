@@ -76,7 +76,7 @@ INSERT INTO `estudiantes` (`id`, `nombre`, `apellido`, `correo`, `carrera_id`) V
 (13, 'Fernando', 'Vargas', 'fervargas88@gmail.com', 3),
 (14, 'Gabriela', 'Nina', 'gaby.nina@gmail.com', 3),
 (15, 'Mateo', 'Alanoca', 'mateoalanoca5@gmail.com', 3),
-(16, 'Jehu Levi', 'Quispe', 'chimajehu22@gmail.com', 1);
+(16, 'Jehu Levi', 'Chima', 'chimajehu@gmail.com', 1);
 
 --
 -- Índices para tablas volcadas
