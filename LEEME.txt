@@ -22,9 +22,9 @@ REQUISITOS
 COMO EJECUTAR
 1. Iniciar Apache y MySQL en XAMPP.
 
-2. Entrar a http://localhost/phpmyadmin y crear una base de datos llamada academico. 
-   ir a Importar y subir el archivo
-   academico.sql. Se crean las tablas carreras y estudiantes con sus datos.
+2. Entrar a http://localhost/phpmyadmin y crear una base de datos llamada academico.
+   Seleccionarla, ir a Importar y subir el archivo academico.sql.
+   Se crean las tablas carreras y estudiantes con sus datos.
 
 3. Abrir la terminal en la carpeta del proyecto y crear el entorno virtual:
    python -m venv venv
