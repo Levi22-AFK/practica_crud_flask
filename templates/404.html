@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}Error 404{% endblock %}
+
+{% block contenido %}
+<div class="text-center mt-5">
+    <h1 class="display-1">404</h1>
+    <h3>Página no encontrada</h3>
+    <p>El registro o la página que busca no existe.</p>
+    <a href="{{ url_for('listar_carreras') }}" class="btn btn-primary">Volver al inicio</a>
+</div>
+{% endblock %}

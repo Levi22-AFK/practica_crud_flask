@@ -1,0 +1,72 @@
+PRACTICA 2 - CRUD CON FLASK Y DOS TABLAS RELACIONADAS
+
+Materia: INF-133 Programación Web III - Paralelo B
+Docente: Lic. Marcelo Aruquipa Chambi
+Auxiliar: Enrique Rafael Fernandez Chiri
+Estudiante: Chima Quispe Jehu Levi
+
+
+DESCRIPCION
+Aplicación en Flask con CRUD de carreras y estudiantes usando MySQL de XAMPP.
+Una carrera tiene muchos estudiantes y cada estudiante pertenece a una sola carrera.
+Tiene conteo de estudiantes por carrera, buscador por apellido o correo, filtro por
+carrera, paginación (5 por página), detalle de carrera y página 404.
+
+
+REQUISITOS
+- Python 3.10 o superior
+- XAMPP
+- Internet (para Bootstrap)
+
+
+COMO EJECUTAR
+1. Iniciar Apache y MySQL en XAMPP.
+
+2. Entrar a http://localhost/phpmyadmin y crear una base de datos llamada academico. 
+   ir a Importar y subir el archivo
+   academico.sql. Se crean las tablas carreras y estudiantes con sus datos.
+
+3. Abrir la terminal en la carpeta del proyecto y crear el entorno virtual:
+   python -m venv venv
+   venv\Scripts\activate
+
+4. Instalar las librerías:
+   pip install -r requirements.txt
+
+5. Ejecutar:
+   python app.py
+
+6. Abrir en el navegador: http://127.0.0.1:5000
+
+La conexión está en db.py (usuario root, sin contraseña, puerto 3306).
+Si MySQL usa otro puerto hay que cambiarlo ahí.
+
+
+ARCHIVOS
+app.py            rutas y validaciones
+db.py             conexión y consultas SQL
+requirements.txt  librerías
+academico.sql     base de datos exportada
+templates/        plantillas html (base, 404, carreras y estudiantes)
+
+
+RUTAS
+/carreras                     lista de carreras
+/carreras/nueva               nueva carrera
+/carreras/<id>                detalle de la carrera con sus estudiantes
+/carreras/<id>/editar         editar carrera
+/carreras/<id>/eliminar       eliminar carrera (si tiene estudiantes solo muestra advertencia)
+/estudiantes                  lista de estudiantes con buscador, filtro y paginación
+/estudiantes/nuevo            nuevo estudiante
+/estudiantes/<id>/editar      editar estudiante
+/estudiantes/<id>/eliminar    eliminar estudiante
+
+
+PRUEBAS REALIZADAS
+- Se registraron 3 carreras y 15 estudiantes, se ve la paginación.
+- Nombre de carrera repetido, correo repetido y correo inválido muestran error y no se borra lo escrito.
+- Se editó una carrera y se cambió de carrera a un estudiante.
+- Al eliminar una carrera con estudiantes sale advertencia, si no tiene estudiantes se elimina.
+- Buscar ' OR '1'='1 no da error ni muestra todos los registros.
+- /carreras/9999 muestra la página 404.
+- Los datos coinciden con phpMyAdmin.

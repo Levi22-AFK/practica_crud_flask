@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo }}{% endblock %}
+
+{% block contenido %}
+<h2>{{ titulo }}</h2>
+
+<form method="POST" action="{{ accion }}" class="col-md-6" novalidate>
+    <div class="mb-3">
+        <label for="nombre" class="form-label">Nombre</label>
+        <input type="text" id="nombre" name="nombre" maxlength="80" value="{{ datos.nombre }}"
+               class="form-control {% if errores.nombre %}is-invalid{% endif %}">
+        {% if errores.nombre %}
+            <div class="invalid-feedback">{{ errores.nombre }}</div>
+        {% endif %}
+    </div>
+
+    <div class="mb-3">
+        <label for="apellido" class="form-label">Apellido</label>
+        <input type="text" id="apellido" name="apellido" maxlength="80" value="{{ datos.apellido }}"
+               class="form-control {% if errores.apellido %}is-invalid{% endif %}">
+        {% if errores.apellido %}
+            <div class="invalid-feedback">{{ errores.apellido }}</div>
+        {% endif %}
+    </div>
+
+    <div class="mb-3">
+        <label for="correo" class="form-label">Correo</label>
+        <input type="email" id="correo" name="correo" maxlength="120" value="{{ datos.correo }}"
+               class="form-control {% if errores.correo %}is-invalid{% endif %}">
+        {% if errores.correo %}
+            <div class="invalid-feedback">{{ errores.correo }}</div>
+        {% endif %}
+    </div>
+
+    <div class="mb-3">
+        <label for="carrera_id" class="form-label">Carrera</label>
+        <select id="carrera_id" name="carrera_id" class="form-select {% if errores.carrera_id %}is-invalid{% endif %}">
+            <option value="">Seleccione una carrera</option>
+            {% for c in carreras %}
+                <option value="{{ c.id }}" {% if datos.carrera_id|string == c.id|string %}selected{% endif %}>{{ c.nombre }}</option>
+            {% endfor %}
+        </select>
+        {% if errores.carrera_id %}
+            <div class="invalid-feedback">{{ errores.carrera_id }}</div>
+        {% endif %}
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a href="{{ url_for('listar_estudiantes') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

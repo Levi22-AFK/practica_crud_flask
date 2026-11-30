@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo }}{% endblock %}
+
+{% block contenido %}
+<h2>{{ titulo }}</h2>
+
+<form method="POST" action="{{ accion }}" class="col-md-6" novalidate>
+    <div class="mb-3">
+        <label for="nombre" class="form-label">Nombre</label>
+        <input type="text" id="nombre" name="nombre" maxlength="100" value="{{ datos.nombre }}"
+               class="form-control {% if errores.nombre %}is-invalid{% endif %}">
+        {% if errores.nombre %}
+            <div class="invalid-feedback">{{ errores.nombre }}</div>
+        {% endif %}
+    </div>
+
+    <div class="mb-3">
+        <label for="descripcion" class="form-label">Descripción</label>
+        <textarea id="descripcion" name="descripcion" rows="3" maxlength="255"
+                  class="form-control {% if errores.descripcion %}is-invalid{% endif %}">{{ datos.descripcion }}</textarea>
+        {% if errores.descripcion %}
+            <div class="invalid-feedback">{{ errores.descripcion }}</div>
+        {% endif %}
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a href="{{ url_for('listar_carreras') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

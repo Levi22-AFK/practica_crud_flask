@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block titulo %}{{ carrera.nombre }}{% endblock %}
+
+{% block contenido %}
+<h2>{{ carrera.nombre }}</h2>
+<p>{{ carrera.descripcion or 'Sin descripción' }}</p>
+<p><strong>Cantidad de estudiantes:</strong> {{ estudiantes|length }}</p>
+
+<a href="{{ url_for('crear_estudiante', carrera=carrera.id) }}" class="btn btn-success mb-3">Agregar estudiante</a>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Correo</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for e in estudiantes %}
+        <tr>
+            <td>{{ e.id }}</td>
+            <td>{{ e.nombre }}</td>
+            <td>{{ e.apellido }}</td>
+            <td>{{ e.correo }}</td>
+            <td>
+                <a href="{{ url_for('editar_estudiante', id=e.id) }}" class="btn btn-warning btn-sm">Editar</a>
+                <form action="{{ url_for('eliminar_estudiante', id=e.id) }}" method="POST" class="d-inline"
+                      onsubmit="return confirm('¿Está seguro de eliminar este estudiante?')">
+                    <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5" class="text-center">Esta carrera no tiene estudiantes</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{{ url_for('listar_carreras') }}" class="btn btn-secondary">Volver</a>
+{% endblock %}
